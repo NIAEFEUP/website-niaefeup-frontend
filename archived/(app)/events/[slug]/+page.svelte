@@ -8,6 +8,7 @@
   import Icon from '#lib/components/icons/icon.svelte';
   import Icons from '#lib/components/icons/icons.ts';
   import TeamMemberHexagon from '@/routes/(app)/team/_components/team-member-hexagon.svelte';
+  import NiLogo from '../../../../../static/images/ni_logo.png?enhanced';
 
   let { data }: { data: PageData } = $props();
 
@@ -129,11 +130,19 @@
             {/if}
 
             <div class="flex shrink-0 flex-col items-center gap-8">
-              <enhanced:img
-                src={event.image || '/images/ni_logo.png'}
-                alt="{event.title}'s image"
-                class="aspect-square h-36 w-36 rounded-xl object-cover md:h-60 md:w-60"
-              />
+              {#if event.image}
+                <img
+                  src={event.image}
+                  alt="{event.title}'s image"
+                  class="aspect-square h-36 w-36 rounded-xl object-cover md:h-60 md:w-60"
+                />
+              {:else}
+                <enhanced:img
+                  src={NiLogo}
+                  alt="{event.title}'s image"
+                  class="aspect-square h-36 w-36 rounded-xl object-cover md:h-60 md:w-60"
+                />
+              {/if}
             </div>
 
             {#if windowWidth < screenSizeThreshold}
