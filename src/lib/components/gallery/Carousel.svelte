@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Icon from '$lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
-  import { mousePan } from '$lib/actions/mouse-pan';
+  import Icon from '#lib/components/icons/icon.svelte';
+  import Icons from '#lib/components/icons/icons.ts';
+  import { mousePan } from '#lib/actions/mouse-pan.ts';
 
   interface Props {
     photos?: string[];

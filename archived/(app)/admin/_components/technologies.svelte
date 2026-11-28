@@ -1,12 +1,12 @@
 <script lang="ts">
   import TechnologyCard from './technology-card.svelte';
   import { applyAction, enhance } from '$app/forms';
-  import Icon from '$lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import PictureInput from '$lib/components/forms/picture-input.svelte';
-  import LabelInput from '$lib/components/forms/label-input.svelte';
-  import { sentenceFirstLetterToUpperCase } from '$lib/utils';
+  import Icon from '#lib/components/icons/icon.svelte';
+  import Icons from '#lib/components/icons/icons.ts';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import PictureInput from '#lib/components/forms/picture-input.svelte';
+  import LabelInput from '#lib/components/forms/label-input.svelte';
+  import { sentenceFirstLetterToUpperCase } from '#lib/utils.ts';
   import type { BackendError } from '@/types/backend-error';
   import type { Technology } from '@/types/technology';
 

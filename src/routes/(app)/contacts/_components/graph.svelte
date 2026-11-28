@@ -1,7 +1,7 @@
 <script lang="ts">
   import Icon from '@/lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
-  import { copyToClipboard } from '$lib/utils';
+  import Icons from '#lib/components/icons/icons.ts';
+  import { copyToClipboard } from '#lib/utils.ts';
 
   const coords = [
     [1, 1],
