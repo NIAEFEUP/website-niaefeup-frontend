@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Hexagon from '$lib/components/hexagons/hexagon.svelte';
-  import Icon from '$lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
+  import Hexagon from '#lib/components/hexagons/hexagon.svelte';
+  import Icon from '#lib/components/icons/icon.svelte';
+  import Icons from '#lib/components/icons/icons.ts';
   import type { TeamMember } from '@/types/team-member';
 
   export const orientation = 'horizontal';

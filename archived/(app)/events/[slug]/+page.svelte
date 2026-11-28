@@ -1,12 +1,12 @@
 <script lang="ts">
   import { fade } from 'svelte/transition';
   import type { PageData } from './$types';
-  import Carousel from '$lib/components/gallery/Carousel.svelte';
-  import HexagonGrid from '$lib/components/hexagons/hexagon-grid.svelte';
+  import Carousel from '#lib/components/gallery/Carousel.svelte';
+  import HexagonGrid from '#lib/components/hexagons/hexagon-grid.svelte';
   import type { Event } from '@/types/event';
-  import EditButton from '$lib/components/buttons/edit-button.svelte';
-  import Icon from '$lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
+  import EditButton from '#lib/components/buttons/edit-button.svelte';
+  import Icon from '#lib/components/icons/icon.svelte';
+  import Icons from '#lib/components/icons/icons.ts';
   import TeamMemberHexagon from '@/routes/(app)/team/_components/team-member-hexagon.svelte';
 
   let { data }: { data: PageData } = $props();
