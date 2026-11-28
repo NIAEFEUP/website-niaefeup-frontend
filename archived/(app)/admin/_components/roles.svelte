@@ -1,11 +1,11 @@
 <script lang="ts">
   import type { Role } from '@/types/role';
-  import Icon from '$lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import LabelInput from '$lib/components/forms/label-input.svelte';
+  import Icon from '#lib/components/icons/icon.svelte';
+  import Icons from '#lib/components/icons/icons.ts';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import LabelInput from '#lib/components/forms/label-input.svelte';
   import { enhance, applyAction } from '$app/forms';
-  import { sentenceFirstLetterToUpperCase } from '$lib/utils';
+  import { sentenceFirstLetterToUpperCase } from '#lib/utils.ts';
   import type { BackendError } from '@/types/backend-error';
 
   interface Props {

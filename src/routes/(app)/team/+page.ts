@@ -6,7 +6,7 @@ type Section = {
   accounts: TeamMember[];
 };
 
-import latestData from '$lib/data/api/generations/latest.json';
+import latestData from '#lib/data/api/generations/latest.json';
 
 export const load: PageLoad = async () => {
   const sections: Section[] = latestData;
