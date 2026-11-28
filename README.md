@@ -21,7 +21,7 @@ The site is currently fully **static**: every page is prerendered at build time 
 
 You need **one** of the following:
 
-- [Node.js](https://nodejs.org) **22.12 or newer** (enforced: `npm install` fails on older versions), **or**
+- [Node.js](https://nodejs.org) **22.17 or newer** (enforced: `npm install` fails on older versions), **or**
 - [Docker](https://docs.docker.com/engine/install/) with the [Compose plugin](https://docs.docker.com/compose/install/) (included with Docker Desktop and recent Docker Engine installs).
 
 If you use a version manager, the repo already pins the Node version:
@@ -169,7 +169,7 @@ archived/                    # pages that depended on the old backend (login, ad
 
 - Components that are only used by one route live in a `_components/` folder next to it; shared ones go in `src/lib/components/`.
 - File names use `kebab-case` (e.g. `project-tile.svelte`).
-- Imports can use the `@/` alias for `src/` (e.g. `@/lib/config/site`) or SvelteKit's `$lib`.
+- Imports can use the `@/` alias for `src/` (e.g. `@/lib/config/site`) or SvelteKit's `#lib`.
 - The site is in Portuguese (pt-PT) and addresses the reader informally (_tu_).
 
 ## Contributing
