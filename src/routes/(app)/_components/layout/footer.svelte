@@ -2,8 +2,8 @@
   import { onMount } from 'svelte';
   import { createNotification } from './notifications';
   import NotificationMessages from './notifications/notification-messages';
-  import Icon from '$lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
+  import Icon from '#lib/components/icons/icon.svelte';
+  import Icons from '#lib/components/icons/icons.ts';
 
   function copyToClipboard(content: string) {
     navigator.clipboard.writeText(content);

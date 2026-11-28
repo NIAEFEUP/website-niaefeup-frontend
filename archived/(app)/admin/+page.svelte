@@ -2,7 +2,7 @@
   import type { PageData } from './$types';
   import Technologies from './_components/technologies.svelte';
   import Roles from './_components/roles.svelte';
-  import * as Tabs from '$lib/components/ui/tabs/index.js';
+  import * as Tabs from '#lib/components/ui/tabs/index.js';
 
   let { data }: { data: PageData } = $props();
 </script>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import TeamMemberHexagon from './team-member-hexagon.svelte';
-  import HexagonGrid from '$lib/components/hexagons/hexagon-grid.svelte';
+  import HexagonGrid from '#lib/components/hexagons/hexagon-grid.svelte';
   import type { TeamMember } from '@/types/team-member';
 
   interface Props {
