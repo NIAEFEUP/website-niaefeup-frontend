@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { PageData } from './$types';
   import type { Project } from '@/types/project';
-  import EditButton from '$lib/components/buttons/edit-button.svelte';
-  import Icon from '$lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
+  import EditButton from '#lib/components/buttons/edit-button.svelte';
+  import Icon from '#lib/components/icons/icon.svelte';
+  import Icons from '#lib/components/icons/icons.ts';
 
   let { data }: { data: PageData } = $props();
 
