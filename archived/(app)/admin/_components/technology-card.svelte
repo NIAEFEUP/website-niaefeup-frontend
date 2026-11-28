@@ -1,9 +1,8 @@
 <script lang="ts">
-  import type { SubmitFunction } from '@sveltejs/kit';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import Icon from '$lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
-  import { enhance } from '$app/forms';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
+  import Icon from '#lib/components/icons/icon.svelte';
+  import Icons from '#lib/components/icons/icons.ts';
+  import { enhance, type SubmitFunction } from '$app/forms';
   import type { Technology } from '@/types/technology';
 
   let { tech, removeTechnology }: { tech: Technology; removeTechnology: (id: number) => void } =

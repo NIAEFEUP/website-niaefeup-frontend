@@ -7,8 +7,7 @@
   import navItems from './_components/layout/sidebar-items';
   import GlobalLoader from '@/lib/components/layout/global-loader.svelte';
   import { isGlobalLoading } from '@/lib/stores/loader';
-  import { navigating } from '$app/stores';
-  import { page } from '$app/state';
+  import { navigating, page } from '$app/state';
   import { SITE_DESCRIPTION, OG_IMAGE_PATH, SITE_NAME, canonicalUrl } from '@/lib/config/site';
   import '@/app.css';
 
@@ -28,7 +27,7 @@
 
   let { children }: Props = $props();
 
-  let isLoadingState = $derived($navigating !== null || $isGlobalLoading);
+  let isLoadingState = $derived(navigating.to !== null || $isGlobalLoading);
 
   let showLoader = $state(false);
   let timer: ReturnType<typeof setTimeout>;

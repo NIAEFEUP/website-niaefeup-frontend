@@ -1,8 +1,8 @@
 <script lang="ts">
   import { slide, fly } from 'svelte/transition';
   import type { Notification } from '.';
-  import Icon from '$lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
+  import Icon from '#lib/components/icons/icon.svelte';
+  import Icons from '#lib/components/icons/icons.ts';
 
   interface Props {
     notification: Notification;
