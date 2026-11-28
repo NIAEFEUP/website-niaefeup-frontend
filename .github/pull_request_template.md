@@ -1,4 +1,4 @@
-[ATTENTION. This is the *Pull Request Template*. Replace the two following lines with the indicated information and delete this one. Do not delete anything else]
+[ATTENTION. This is the _Pull Request Template_. Replace the two following lines with the indicated information and delete this one. Do not delete anything else]
 
 Closes #[issue number]
 
