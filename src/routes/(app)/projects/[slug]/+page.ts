@@ -1,15 +1,18 @@
 import { error } from '@sveltejs/kit';
-import type { PageLoad } from './$types';
+import type { EntryGenerator, PageLoad } from './$types';
+import { canDeleteActivity } from '@/lib/api/permissions';
+import type { Project } from '@/types/project';
+import projects from '$lib/data/api/projects/list.json';
+
+export const entries: EntryGenerator = () => projects.map((p) => ({ slug: p.slug }));
 
 export const load: PageLoad = async ({ fetch, params }) => {
-  let res = await fetch(`/api/projects/${params.slug}`);
-  if (!res.ok) error(res.status, 'Project not found');
+  const project: Project | undefined = projects.find((p) => p.slug === params.slug);
+  if (!project) {
+    error(404, 'Project not found');
+  }
 
-  const project = await res.json();
-
-  let hasPerms = false;
-  res = await fetch(`/api/auth/hasPermission/6`);
-  if (res.status !== 403) hasPerms = true;
+  const hasPerms = await canDeleteActivity(fetch);
 
   return { project, hasPerms };
 };

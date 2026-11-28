@@ -1,8 +1,9 @@
+.git/
 .github/
 .svelte-kit/
+build/
 node_modules/
-.eslintignore
-.eslint.cjs
+archived/
 .gitignore
 .npmrc
 .prettierignore
@@ -11,4 +12,3 @@ docker-compose.yml
 Dockerfile*
 *.md
 *.sh
-storybook-static/

@@ -3,14 +3,12 @@ import type { TeamMember } from './team-member.ts';
 
 export type Event = {
   image: string | null | undefined;
-  teamMembers: TeamMember[];
-  gallery: string[] | undefined;
+  teamMembers?: TeamMember[];
+  gallery?: string[] | undefined;
   title: string;
   description: string;
-  registerUrl: string;
-  dateInterval: DateInterval;
+  dateInterval?: DateInterval;
   location?: string;
   category?: string;
-  thumbnailPath: string;
   slug?: string;
 };

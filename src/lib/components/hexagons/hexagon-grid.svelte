@@ -1,6 +1,5 @@
 <script lang="ts">
-  import type EventHexagon from './EventHexagon.svelte';
-  import type TeamMemberHexagon from '@/routes/(app)/team/_components/team-member-hexagon.svelte';
+  import type { Component } from 'svelte';
 
   // Inspired by https://github.com/sveltejs/svelte-virtual-list/blob/master/VirtualList.svelte
   type T = $$Generic;
@@ -10,15 +9,24 @@
     cols: number;
     gap?: 'small' | 'medium' | 'big';
     orientation: 'horizontal' | 'vertical';
-    component: typeof TeamMemberHexagon | typeof EventHexagon;
+    component: Component<{ orientation: 'horizontal' | 'vertical'; data: T }>;
   }
 
-  let { items, cols, gap = 'medium', orientation, component }: Props = $props();
+  let { items, cols: propcols, gap = 'medium', orientation, component }: Props = $props();
 
-  const gridColumnsStyle =
+  let cols = $derived(Math.min(items.length, propcols));
+
+  let widthRatio = $derived(
     orientation === 'horizontal'
-      ? `grid-template-columns: 0.2425fr repeat(${cols}, 0.4805fr 0.2425fr); grid-auto-rows: 0.5fr 0.5fr;`
-      : `grid-template-columns: 0.5fr repeat(${cols}, 0.505fr 0.5fr); grid-auto-rows: 0.251fr 0.5fr;`;
+      ? (0.2425 + cols * 0.723) / (0.2425 + propcols * 0.723)
+      : (0.5 + cols * 1.005) / (0.5 + propcols * 1.005)
+  );
+
+  let gridColumnsStyle = $derived(
+    orientation === 'horizontal'
+      ? `grid-template-columns: 0.2425fr repeat(${cols}, 0.4805fr 0.2425fr); grid-auto-rows: 0.5fr 0.5fr; width: ${widthRatio * 100}%; margin-inline: auto;`
+      : `grid-template-columns: 0.5fr repeat(${cols}, 0.505fr 0.5fr); grid-auto-rows: 0.251fr 0.5fr; width: ${widthRatio * 100}%; margin-inline: auto;`
+  );
 </script>
 
 <!-- The grid column sizes used are magic numbers that look good with the Hexagon component -->

@@ -1,14 +1,12 @@
 <script>
   import { onMount } from 'svelte';
-  import { page } from '$app/stores';
+  import navItems from './sidebar-items';
+  import { page } from '$app/state';
 
-  let currentPage = $derived($page.url.pathname ?? '/');
-  const links = [
-    { href: '#', label: 'Equipa', pageComp: '/team' },
-    { href: '/projects', label: 'Projetos', pageComp: '/projects' },
-    { href: '/events', label: 'Eventos', pageComp: '/events' },
-    { href: '/contacts', label: 'Contactos', pageComp: '/contacts' }
-  ];
+  let currentPage = $derived(page.url.pathname ?? '/');
+  const links = navItems
+    .filter(({ href }) => href !== '/')
+    .map(({ label, href }) => ({ href, label, pageComp: href }));
 
   let isScrolled = $state(false);
   let y = 0;
@@ -30,20 +28,20 @@
 </script>
 
 <nav
-  class="bg-ni-navbar fixed z-30 hidden h-min w-full grid-cols-2 items-center justify-center px-7 py-2 font-raleway text-xs text-white sm:grid sm:text-base"
+  class="bg-ni-navbar fixed top-0 z-[60] hidden w-full grid-cols-2 items-center justify-center px-7 py-2 font-raleway text-xs text-white/90 sm:grid sm:text-base"
   class:isScrolled
-  aria-label="Navigation Bar"
+  aria-label="Barra de navegação"
 >
   <div class="flex w-full justify-start">
     <a href="/" class="flex items-center gap-4">
-      <img src="/images/ni_logo.png" alt="NIAEFEUP's logo" width="40" height="40" />
-      <span>NIAEFEUP</span>
+      <img src="/images/ni_logo.png" alt="NIFEUP's logo" width="40" height="40" />
+      <span>NIFEUP</span>
     </a>
   </div>
   <div class="flex items-center justify-end gap-7">
     {#each links as { href, label, pageComp } (label)}
-      {#if currentPage.startsWith(pageComp)}
-        <a {href} class="rounded bg-muted-red-400 p-2" data-testid={label.toLowerCase()}>
+      {#if currentPage === pageComp || currentPage.startsWith(`${pageComp}/`)}
+        <a {href} class="rounded bg-white/90 text-ni-bg p-2" data-testid={label.toLowerCase()}>
           <p class="font-bold">{label}</p>
         </a>
       {:else}

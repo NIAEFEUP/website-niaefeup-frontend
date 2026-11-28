@@ -13,8 +13,8 @@
   let image: string | undefined = $state();
   let fileInput: HTMLInputElement | undefined = $state();
 
-  const onFileSelected = (e) => {
-    const file = e.target.files[0];
+  const onFileSelected = (e: Event) => {
+    const file = (e.currentTarget as HTMLInputElement).files?.[0];
 
     // ensure the file is an image
     if (file?.type?.split('/')[0] !== 'image') {
@@ -42,17 +42,17 @@
   />
   <button
     type="button"
-    aria-label="Upload image"
+    aria-label="Carregar imagem"
     class="relative flex h-[200px] w-[200px] items-center justify-center rounded-md bg-muted-red-400 text-center"
     onclick={() => {
-      fileInput.click();
+      fileInput?.click();
     }}
   >
     {#if image}
       <img
         class="h-[200px] w-[200px] rounded-md object-cover"
         src={image}
-        alt="Selected {name.replace(/([A-Z])/g, ' $1').toLowerCase()}"
+        alt="Imagem {name.replace(/([A-Z])/g, ' $1').toLowerCase()}"
       />
     {:else}
       <p class="font-medium text-white">{text}<span class="text-2xl">*</span></p>
@@ -65,10 +65,11 @@
   </button>
   <button
     type="button"
-    aria-label="Remove image"
+    aria-label="Remover imagem"
     class="{image ? 'visible' : 'invisible'} text-sm font-bold text-white hover:underline"
     onclick={() => {
-      fileInput.value = image = '';
+      if (fileInput) fileInput.value = '';
+      image = undefined;
     }}
   >
     Remover imagem
