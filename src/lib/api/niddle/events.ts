@@ -1,5 +1,5 @@
 import { env } from '$env/dynamic/public';
-import fallbackEvents from '$lib/data/api/events/list.json';
+import fallbackEvents from '#lib/data/api/events/list.json';
 import type { DateInterval } from '@/types/date-interval';
 import type { Event } from '@/types/event';
 import type { NiddleEvent, NiddlePaginatedResponse } from '@/types/niddle';
