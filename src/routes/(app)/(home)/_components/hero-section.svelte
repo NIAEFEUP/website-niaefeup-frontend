@@ -14,7 +14,8 @@
 >
   <div class="z-10 flex flex-col items-center px-4 text-center">
     <h1
-      class="font-raleway flex select-none items-center justify-center gap-[0.55em] text-4xl font-black text-white sm:gap-[0.75em] sm:text-6xl md:gap-[0.85em] md:text-7xl"
+      translate="no"
+      class="notranslate font-raleway flex select-none items-center justify-center gap-[0.55em] text-4xl font-black text-white sm:gap-[0.75em] sm:text-6xl md:gap-[0.85em] md:text-7xl"
     >
       {#each titleLetters as letter, index (index)}
         <span>{letter}</span>

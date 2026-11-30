@@ -61,7 +61,12 @@
         <p
           class="relative break-words text-center text-sm font-semibold text-rose-950 sm:text-sm sm:text-gray-100 sm:group-hover:text-rose-950 sm:group-hover:text-shadow-none md:text-base lg:text-lg xl:text-xl"
         >
-          {event.title}
+          {#if event.title.startsWith('SINF ')}
+            <span translate="no" class="notranslate inline-block">SINF</span
+            >&nbsp;{event.title.slice(5)}
+          {:else}
+            {event.title}
+          {/if}
         </p>
       </div>
 
