@@ -11,9 +11,31 @@ interface FisheyeOptions {
   radius?: number;
   /** How much shrunk items move towards the focused one to close the gaps (0 = none, 1 = full) */
   pull?: number;
+  /**
+   * How much closer (in hex-distance units) another item must be before it steals
+   * the focus. Avoids flickering when the cursor sits on a shared edge or corner.
+   */
+  hysteresis?: number;
+  /**
+   * Hex distance past which nothing is focused (1 = the item's edge). Lets the
+   * empty corners of the grid reset the layout instead of focusing the nearest item.
+   */
+  maxDistance?: number;
 }
 
 const smoothstep = (t: number) => t * t * (3 - 2 * t);
+
+/**
+ * Distance from a point to the center of a pointy-top hexagon (the shape of
+ * `clip-hexagon`), normalized so that the hexagon's outline is 1. Unlike the
+ * euclidean distance, its level sets follow the hexagon's edges, so the
+ * corners belong to the item that actually draws them.
+ */
+const hexDistance = (dx: number, dy: number, width: number, height: number) => {
+  const u = Math.abs(dx) / (width / 2);
+  const v = Math.abs(dy) / (height / 2);
+  return Math.max(u, v + u / 2);
+};
 
 /**
  * Apple Watch–style "honeycomb" effect: the item closest to the cursor is
@@ -66,14 +88,28 @@ export function fisheye(element: HTMLElement, options: FisheyeOptions) {
 
     const centers = new Map(all.map((item) => [item, layoutCenter(item)]));
 
+    const { hysteresis = 0.08, maxDistance = 1.15 } = opts;
+    const distanceTo = (item: HTMLElement) => {
+      const c = centers.get(item)!;
+      return hexDistance(pointer!.x - c.x, pointer!.y - c.y, item.offsetWidth, item.offsetHeight);
+    };
+
     let closest: HTMLElement | null = null;
     let closestDistance = Infinity;
-    for (const [item, c] of centers) {
-      const d = Math.hypot(pointer.x - c.x, pointer.y - c.y);
+    for (const item of all) {
+      const d = distanceTo(item);
       if (d < closestDistance) {
         closest = item;
         closestDistance = d;
       }
+    }
+
+    // Cursor in an empty area of the container (e.g. the corners of the grid)
+    if (closestDistance > maxDistance) return reset(all);
+
+    // Keep the current focus unless the cursor is clearly over another item
+    if (focused && centers.has(focused) && distanceTo(focused) - closestDistance < hysteresis) {
+      return;
     }
 
     if (!closest || closest === focused) return;
