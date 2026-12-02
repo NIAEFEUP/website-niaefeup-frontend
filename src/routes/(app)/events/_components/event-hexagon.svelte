@@ -52,7 +52,12 @@
         <p
           class="mx-auto max-w-[85%] text-center text-sm font-semibold break-words text-gray-100 md:text-base lg:text-lg xl:text-xl"
         >
-          {event.title}
+          {#if event.title.startsWith('SINF ')}
+            <span translate="no" class="notranslate inline-block">SINF</span
+            >&nbsp;{event.title.slice(5)}
+          {:else}
+            {event.title}
+          {/if}
         </p>
 
         {#if dateDisplay || event.location}
