@@ -11,6 +11,10 @@
   }
 
   let { section, cols, gap, showTitle = false }: Props = $props();
+
+  let layout = $derived<'honeycomb' | 'pyramid'>(
+    section.accounts.length === 3 ? 'pyramid' : 'honeycomb'
+  );
 </script>
 
 {#if section.accounts.length > 0}
@@ -26,6 +30,7 @@
       orientation="horizontal"
       component={TeamMemberHexagon}
       {gap}
+      {layout}
     />
   </div>
 {/if}

@@ -10,11 +10,23 @@
     gap?: 'small' | 'medium' | 'big';
     orientation: 'horizontal' | 'vertical';
     component: Component<{ orientation: 'horizontal' | 'vertical'; data: T }>;
+    layout?: 'honeycomb' | 'pyramid';
   }
 
-  let { items, cols: propcols, gap = 'medium', orientation, component }: Props = $props();
+  let {
+    items,
+    cols: propcols,
+    gap = 'medium',
+    orientation,
+    component,
+    layout = 'honeycomb'
+  }: Props = $props();
 
   let cols = $derived(Math.min(items.length, propcols));
+  let isPyramid = $derived(
+    layout === 'pyramid' && items.length === 3 && cols === 3 && orientation === 'horizontal'
+  );
+  let displayItems = $derived(isPyramid ? [items[1], items[0], items[2]] : items);
 
   let widthRatio = $derived(
     orientation === 'horizontal'
@@ -31,16 +43,17 @@
 
 <!-- The grid column sizes used are magic numbers that look good with the Hexagon component -->
 <ul class="grid gap-{orientation}-{gap}" style={gridColumnsStyle}>
-  {#each items as item, index (index)}
+  {#each displayItems as item, index (index)}
     {@const isHorizontal = orientation === 'horizontal'}
     {@const col = index % cols}
     {@const row = (index - col) / cols}
+    {@const staggerOffset = isPyramid ? (col + 1) % 2 : col % 2}
     {@const horizontalColStart = 2 * col + 1}
     {@const colStart = horizontalColStart + (isHorizontal ? 0 : row % 2)}
     {@const verticalRowStart = 2 * row + 1}
-    {@const rowStart = verticalRowStart + (isHorizontal ? col % 2 : 0)}
+    {@const rowStart = verticalRowStart + (isHorizontal ? staggerOffset : 0)}
     {@const colEnd = isHorizontal ? 2 * col + 4 : 2 * col + 3 + (row % 2)}
-    {@const rowEnd = isHorizontal ? 2 * row + 3 + (col % 2) : 2 * row + 4}
+    {@const rowEnd = isHorizontal ? 2 * row + 3 + staggerOffset : 2 * row + 4}
 
     {@const SvelteComponent = component}
     <li style="grid-column: {colStart} / {colEnd}; grid-row: {rowStart} / {rowEnd}">
