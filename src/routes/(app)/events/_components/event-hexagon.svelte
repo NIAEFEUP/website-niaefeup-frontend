@@ -32,8 +32,11 @@
         .replace(/\./g, '')
         .replace(/ de /g, ' ');
 
-    return `${fmt(start)} – ${fmt(end)}`;
+    const sameDay = start.toDateString() === end.toDateString();
+    return sameDay ? fmt(start) : `${fmt(start)} – ${fmt(end)}`;
   };
+
+  const dateDisplay = $derived(getDateDisplay());
 </script>
 
 <div
@@ -45,30 +48,37 @@
       class="group relative box-content flex h-full w-full justify-center overflow-hidden md:shadow-black/[.58] md:text-shadow"
       data-testid="event-hexagon"
     >
-      <div class="flex w-full flex-col content-center justify-center">
-        {#if getDateDisplay()}
-          <p
-            class="z-20 mx-auto w-full max-w-[80%] overflow-hidden text-ellipsis whitespace-nowrap text-center text-xs text-gray-100 sm:text-xs md:text-sm lg:text-base xl:text-lg"
-          >
-            {getDateDisplay()}
-          </p>
-        {/if}
+      <div class="relative z-20 flex w-full flex-col justify-center">
+        <p
+          class="mx-auto max-w-[85%] text-center text-sm font-semibold break-words text-gray-100 md:text-base lg:text-lg xl:text-xl"
+        >
+          {event.title}
+        </p>
 
-        <div class="relative z-20 my-1.5 w-full">
-          <p
-            class="relative break-words text-center text-sm font-semibold text-gray-100 md:text-base lg:text-lg xl:text-xl"
+        {#if dateDisplay || event.location}
+          <!-- Collapsed until hover on devices that can hover; as it opens the centered title moves up -->
+          <div
+            class="grid transition-[grid-template-rows] duration-400 ease-out motion-reduce:transition-none sm:grid-rows-[0fr] sm:group-hover:grid-rows-[1fr]"
           >
-            {event.title}
-          </p>
-        </div>
-
-        {#if event.location}
-          <p
-            class="z-20 mx-auto w-full max-w-[80%] truncate text-center text-xs text-gray-100"
-            title={event.location}
-          >
-            {event.location}
-          </p>
+            <div
+              class="min-h-0 overflow-hidden transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-hover:delay-100"
+            >
+              <div
+                class="mx-auto mt-1.5 flex max-w-[75%] flex-col items-center gap-0.5 text-gray-100"
+              >
+                {#if dateDisplay}
+                  <p class="w-full truncate text-center text-xs md:text-sm lg:text-base">
+                    {dateDisplay}
+                  </p>
+                {/if}
+                {#if event.location}
+                  <p class="w-full truncate text-center text-xs opacity-80" title={event.location}>
+                    {event.location}
+                  </p>
+                {/if}
+              </div>
+            </div>
+          </div>
         {/if}
       </div>
       <div class="absolute inset-0 z-10 h-full w-full bg-vivid-red-950/62 text-lg"></div>
