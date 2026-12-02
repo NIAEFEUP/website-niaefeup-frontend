@@ -5,20 +5,57 @@
   import type { TeamMember } from '@/types/team-member';
 
   export const orientation = 'horizontal';
-  let { data, teamMember = data as TeamMember } = $props();
+  let {
+    data,
+    teamMember = data as TeamMember,
+    onSelect
+  }: {
+    data?: TeamMember;
+    teamMember?: TeamMember;
+    orientation?: 'horizontal' | 'vertical';
+    onSelect?: (
+      member: TeamMember,
+      origin?: { x: number; y: number; width: number; height: number },
+      originEl?: HTMLElement
+    ) => void;
+  } = $props();
+
+  const handleSelect = (e: Event) => {
+    // Clicking a social link inside the tile should follow the link, not open the spotlight
+    if ((e.target as Element).closest('a')) return;
+
+    const element = e.currentTarget as HTMLElement;
+    const rect = element.getBoundingClientRect();
+    const origin = { x: rect.left, y: rect.top, width: rect.width, height: rect.height };
+    // The whole grid item (not just the element) is hidden while the spotlight is open,
+    // otherwise the parent <Hexagon> shape stays visible as a white ghost.
+    const originEl = (element.closest('li') as HTMLElement | null) ?? element;
+
+    onSelect?.(teamMember, origin, originEl);
+  };
 
   let wasOpen = false;
 </script>
 
 <Hexagon {orientation}>
-  <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   <div
     class="group @container relative h-full w-full outline-none"
     data-testid="hexagon"
     tabindex="0"
+    role="button"
+    aria-label="Ver detalhes de {teamMember.name}"
     onpointerdown={(e) => (wasOpen = e.currentTarget.contains(document.activeElement))}
     onclick={(e) => {
-      if (wasOpen && !(e.target as Element).closest('a')) e.currentTarget.blur();
+      if ((e.target as Element).closest('a')) return;
+      if (wasOpen) e.currentTarget.blur();
+      handleSelect(e);
+    }}
+    onkeydown={(e) => {
+      if ((e.target as Element).closest('a')) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleSelect(e);
+      }
     }}
   >
     <div
@@ -27,7 +64,7 @@
     >
       <p
         translate="no"
-        class="notranslate mx-auto w-[70%] text-center text-[max(0.75rem,8cqw)] font-bold leading-tight text-gray-100 transition-all text-shadow-lg"
+        class="hex-info notranslate mx-auto w-[70%] text-center text-[max(0.75rem,8cqw)] font-bold leading-tight text-gray-100 transition-all text-shadow-lg"
       >
         {teamMember.name}
       </p>
