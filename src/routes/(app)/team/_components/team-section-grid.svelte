@@ -1,6 +1,6 @@
 <script lang="ts">
   import TeamMemberHexagon from './team-member-hexagon.svelte';
-  import HexagonGrid from '$lib/components/hexagons/hexagon-grid.svelte';
+  import HexagonGrid from '#lib/components/hexagons/hexagon-grid.svelte';
   import type { TeamMember } from '@/types/team-member';
 
   interface Props {
@@ -24,7 +24,7 @@
       {section.name}
     </h2>
   {/if}
-  <div class={showTitle ? 'mx-auto w-full max-w-5xl' : 'w-fit max-w-md'}>
+  <div class={showTitle ? 'mx-auto w-full max-w-5xl' : 'mx-auto w-full max-w-md'}>
     <HexagonGrid
       items={section.accounts}
       {cols}
