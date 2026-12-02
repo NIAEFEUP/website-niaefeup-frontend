@@ -96,7 +96,7 @@
   >
     <Icon src={Icons.Pin} color="white" size="40" className="shrink-0 py-2 pl-1" />
     <div>
-      <p>Rua Dr. Roberto Frias 4200-465, Porto</p>
+      <p translate="no" class="notranslate">Rua Dr. Roberto Frias 4200-465, Porto</p>
       <p>Sala B315</p>
     </div>
   </span>
