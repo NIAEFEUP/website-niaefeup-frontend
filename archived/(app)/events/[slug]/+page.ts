@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageLoad } from './$types';
-import { canEditActivity } from '$lib/api/permissions';
+import { canEditActivity } from '#lib/api/permissions.ts';
 import type { Event } from '@/types/event';
-import events from '$lib/data/api/events/list.json';
+import events from '#lib/data/api/events/list.json';
 
 export const entries: EntryGenerator = () => events.map((e) => ({ slug: e.slug }));
 
