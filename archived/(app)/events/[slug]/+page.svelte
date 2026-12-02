@@ -1,5 +1,6 @@
 <script lang="ts">
   import { fade } from 'svelte/transition';
+  import NiLogo from '../../../../../static/images/ni_logo.png?enhanced';
   import type { PageData } from './$types';
   import Carousel from '#lib/components/gallery/Carousel.svelte';
   import HexagonGrid from '#lib/components/hexagons/hexagon-grid.svelte';
@@ -8,7 +9,6 @@
   import Icon from '#lib/components/icons/icon.svelte';
   import Icons from '#lib/components/icons/icons.ts';
   import TeamMemberHexagon from '@/routes/(app)/team/_components/team-member-hexagon.svelte';
-  import NiLogo from '../../../../../static/images/ni_logo.png?enhanced';
 
   let { data }: { data: PageData } = $props();
 
