@@ -56,12 +56,12 @@
         </p>
 
         {#if dateDisplay || event.location}
-          <!-- Collapsed until hover on devices that can hover; as it opens the centered title moves up -->
+          <!-- Collapsed until hover on devices with a mouse (tablets and phones always show it); as it opens the centered title moves up -->
           <div
-            class="grid transition-[grid-template-rows] duration-400 ease-out motion-reduce:transition-none sm:grid-rows-[0fr] sm:group-hover:grid-rows-[1fr]"
+            class="grid transition-[grid-template-rows] duration-400 ease-out motion-reduce:transition-none can-hover:grid-rows-[0fr] can-hover:group-hover:grid-rows-[1fr]"
           >
             <div
-              class="min-h-0 overflow-hidden transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-hover:delay-100"
+              class="min-h-0 overflow-hidden transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none can-hover:translate-y-2 can-hover:opacity-0 can-hover:group-hover:translate-y-0 can-hover:group-hover:opacity-100 can-hover:group-hover:delay-100"
             >
               <div
                 class="mx-auto mt-1.5 flex max-w-[75%] flex-col items-center gap-0.5 text-gray-100"
@@ -84,7 +84,7 @@
       <div class="absolute inset-0 z-10 h-full w-full bg-vivid-red-950/62 text-lg"></div>
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 z-15 bg-linear-to-t from-ni-bg/100 via-ni-bg/70 to-transparent transition-transform duration-400 ease-out sm:translate-y-full sm:group-hover:translate-y-0"
+        class="pointer-events-none absolute inset-0 z-15 bg-linear-to-t from-ni-bg/100 via-ni-bg/70 to-transparent transition-transform duration-400 ease-out can-hover:translate-y-full can-hover:group-hover:translate-y-0"
       ></div>
       <img
         src={event.image || '/images/ni_logo.png'}
