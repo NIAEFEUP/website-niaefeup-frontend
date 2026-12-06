@@ -26,7 +26,8 @@
       class="absolute bottom-[12%] z-20 w-full px-[6cqw] duration-500 group-focus-within:bottom-1/2 group-focus-within:translate-y-1/2 group-hover:bottom-1/2 group-hover:translate-y-1/2"
     >
       <p
-        class="mx-auto w-[70%] text-center text-[max(0.75rem,8cqw)] font-bold leading-tight text-gray-100 transition-all text-shadow-lg"
+        translate="no"
+        class="notranslate mx-auto w-[70%] text-center text-[max(0.75rem,8cqw)] font-bold leading-tight text-gray-100 transition-all text-shadow-lg"
       >
         {teamMember.name}
       </p>

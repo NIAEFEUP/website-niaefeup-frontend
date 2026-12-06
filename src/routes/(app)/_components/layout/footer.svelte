@@ -54,7 +54,7 @@
         />
       </a>
       <div class="flex flex-col gap-1.5">
-        <p class="text-sm font-bold leading-snug sm:text-base">
+        <p translate="no" class="notranslate text-sm font-bold leading-snug sm:text-base">
           NIFEUP - Núcleo de Estudantes de Engenharia Informática da Faculdade de Engenharia da
           Universidade do Porto
         </p>
@@ -63,7 +63,7 @@
         >
           <p><span class="font-semibold text-white">NIPC:</span> 519696743</p>
           <span class="mx-1.5 hidden text-white/60 md:inline">&bull;</span>
-          <p>
+          <p translate="no" class="notranslate">
             <span class="font-semibold text-white">Morada:</span> B315, Rua Dr. Roberto Frias S/N, 4200-465,
             Porto, Portugal
           </p>
