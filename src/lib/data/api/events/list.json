@@ -5,12 +5,7 @@
     "description": "Momento de convívio entre estudantes do curso. Bebida à descrição, buffet e boas vibes.",
     "slug": "jantar-de-curso",
     "image": "/api_images/events/jantar_de_curso_1.png",
-    "category": "Social",
-    "dateInterval": {
-      "startDate": "14-03-2026 20:00",
-      "endDate": "14-03-2026 23:59"
-    },
-    "location": "Restaurante O Lusitano, Porto"
+    "category": "Social"
   },
   {
     "id": 2,
@@ -18,12 +13,7 @@
     "description": "Convívio e churrasco para os estudantes de Engenharia Informática.",
     "slug": "churrasco-de-informatica",
     "image": "/api_images/events/churrasco.jpg",
-    "category": "Social",
-    "dateInterval": {
-      "startDate": "22-05-2026 12:00",
-      "endDate": "22-05-2026 19:00"
-    },
-    "location": "Parque da Cidade"
+    "category": "Social"
   },
   {
     "id": 3,
@@ -31,12 +21,7 @@
     "description": "A Semana de Informática (SINF), organizada pelo NI, foi criada com o intuito de permitir aos participantes desenvolver as suas capacidades nas diversas áreas da Informática, promovendo a sua interação com o mundo empresarial através de eventos sociais.",
     "slug": "sinf-semana-de-informatica",
     "image": "/api_images/events/sinf_2025.jpg",
-    "category": "Tecnologia",
-    "dateInterval": {
-      "startDate": "09-03-2026 09:00",
-      "endDate": "13-03-2026 18:00"
-    },
-    "location": "FEUP - Edifício B"
+    "category": "Tecnologia"
   },
   {
     "id": 4,
@@ -44,12 +29,7 @@
     "description": "Evento dedicado a explorar a experiência de outros colegas em Erasmus e esclarecimento de dúvidas.",
     "slug": "sessao-erasmus",
     "image": "/api_images/events/sessao_erasmus.jpg",
-    "category": "Educação",
-    "dateInterval": {
-      "startDate": "TBD",
-      "endDate": "TBD"
-    },
-    "location": "Auditório B003"
+    "category": "Educação"
   },
   {
     "id": 5,
@@ -57,12 +37,7 @@
     "description": "Workshop prático focado em introdução e ferramentas de programação em Python com intuito de ajudar e orientar caloiros.",
     "slug": "workshop-python",
     "image": "/api_images/events/workshop_1.png",
-    "category": "Tecnologia",
-    "dateInterval": {
-      "startDate": "07-10-2026 14:00",
-      "endDate": "08-10-2026 18:00"
-    },
-    "location": "Sala B107, Faculdade de Engenharia da Universidade do Porto"
+    "category": "Tecnologia"
   },
   {
     "id": 6,
@@ -70,8 +45,7 @@
     "description": "Evento onde os estudantes dos vários mestrados falam das suas experiências no curso e esclarecimento de dúvidas.",
     "slug": "mostra-mestrados",
     "image": "/api_images/events/mestrados.jpg",
-    "category": "Educação",
-    "location": "Online"
+    "category": "Educação"
   },
   {
     "id": 7,
@@ -79,11 +53,7 @@
     "description": "Rally das tascas tradicional do NIFEUP.",
     "slug": "rally-tascas",
     "image": "/api_images/events/rally_tascas.jpg",
-    "category": "Social",
-    "dateInterval": {
-      "startDate": "30-04-2026 21:00",
-      "endDate": "01-05-2026 03:00"
-    }
+    "category": "Social"
   },
   {
     "id": 8,
