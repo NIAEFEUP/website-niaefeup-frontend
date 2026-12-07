@@ -68,6 +68,20 @@
       : null
   );
 
+  let parsedEventEndDate = $derived(
+    typeof event?.dateInterval?.endDate === 'string'
+      ? parseCustomDate(event.dateInterval.endDate)
+      : null
+  );
+
+  let isMultiDayEvent = $derived(
+    parsedEventDate &&
+    parsedEventEndDate &&
+    (parsedEventDate.getDate() !== parsedEventEndDate.getDate() ||
+      parsedEventDate.getMonth() !== parsedEventEndDate.getMonth() ||
+      parsedEventDate.getFullYear() !== parsedEventEndDate.getFullYear())
+  );
+
   let hasEventTime = $derived(
     typeof event?.dateInterval?.startDate === 'string' &&
       /\d{2}:\d{2}$/.test(event.dateInterval.startDate)
@@ -134,11 +148,15 @@
                 <div class="flex flex-1 flex-col justify-start gap-3 text-lg">
                   {#if parsedEventDate}
                     {@const d = formatDateExtense(parsedEventDate)}
+                    {@const endDate = parsedEventEndDate ? formatDateExtense(parsedEventEndDate) : null}
                     <span>{formatWeekdayTime(parsedEventDate, hasEventTime)}</span>
                     <span class="flex items-center gap-2">
                       <Icon src={Icons.Calendar} size="18" />
                       <span>
                         <b>{d.day}</b> de <b>{d.month}</b> <b>{d.year}</b>
+                        {#if isMultiDayEvent && endDate}
+                            - <b>{endDate.day}</b> de <b>{endDate.month}</b> <b>{endDate.year}</b>
+                        {/if}
                       </span>
                     </span>
                   {/if}
@@ -164,11 +182,15 @@
               <div class="ml-4 flex flex-1 flex-col justify-start gap-3 text-sm">
                 {#if parsedEventDate}
                   {@const d = formatDateExtense(parsedEventDate)}
+                  {@const endDate = parsedEventEndDate ? formatDateExtense(parsedEventEndDate) : null}
                   <span>{formatWeekdayTime(parsedEventDate, hasEventTime)}</span>
                   <span class="flex min-w-0 flex-nowrap items-center gap-2">
                     <Icon src={Icons.Calendar} size="18" />
                     <span class="block wrap-break-word">
                       <b>{d.day}</b> de <b>{d.month}</b> <b>{d.year}</b>
+                      {#if isMultiDayEvent && endDate}
+                          - <b>{endDate.day}</b> de <b>{endDate.month}</b> <b>{endDate.year}</b>
+                      {/if}
                     </span>
                   </span>
                 {/if}
