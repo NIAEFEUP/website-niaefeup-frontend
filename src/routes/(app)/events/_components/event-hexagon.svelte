@@ -11,10 +11,10 @@
 
   const parseDate = (d: string | Date): Date => {
     if (d instanceof Date) return d;
-    const match = d.match(/^(\d{2})-(\d{2})-(\d{4}) (\d{2}):(\d{2})$/);
+    const match = d.match(/^(\d{2})-(\d{2})-(\d{4})(?: (\d{2}):(\d{2}))?$/);
     if (match) {
       const [, day, month, year, hour, minute] = match;
-      return new Date(`${year}-${month}-${day}T${hour}:${minute}`);
+      return new Date(`${year}-${month}-${day}T${hour ?? '00'}:${minute ?? '00'}`);
     }
     return new Date(d.replace(' ', 'T'));
   };
