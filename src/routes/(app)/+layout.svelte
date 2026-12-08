@@ -9,7 +9,10 @@
   import { isGlobalLoading } from '@/lib/stores/loader';
   import { navigating, page } from '$app/state';
   import { SITE_DESCRIPTION, OG_IMAGE_PATH, SITE_NAME, canonicalUrl } from '@/lib/config/site';
+  import { jsonLdScript, organizationJsonLd } from '@/lib/seo/json-ld';
   import '@/app.css';
+
+  const organizationSchema = jsonLdScript(organizationJsonLd());
 
   let currentPath = $derived(page.url.pathname);
   let pageTitle = $derived.by(() => {
@@ -63,6 +66,8 @@
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={SITE_DESCRIPTION} />
   <meta name="twitter:image" content={canonicalUrl(OG_IMAGE_PATH)} />
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static JSON-LD built from our own config, `<` escaped -->
+  {@html organizationSchema}
 </svelte:head>
 
 <ModeWatcher defaultMode="dark" />
