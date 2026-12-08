@@ -39,7 +39,7 @@
         type="button"
       >
         {#if data.image}
-          <img
+          <enhanced:img
             src={data.image}
             alt={data.name}
             class="absolute inset-0 h-full w-full object-cover"
