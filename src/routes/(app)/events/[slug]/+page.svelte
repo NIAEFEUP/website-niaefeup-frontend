@@ -86,6 +86,11 @@
     typeof event?.dateInterval?.startDate === 'string' &&
       /\d{2}:\d{2}$/.test(event.dateInterval.startDate)
   );
+
+  let hasEventEndTime = $derived(
+    typeof event?.dateInterval?.endDate === 'string' &&
+      /\d{2}:\d{2}$/.test(event.dateInterval.endDate)
+  );
 </script>
 
 <svelte:window bind:innerWidth={windowWidth} />
@@ -149,7 +154,12 @@
                   {#if parsedEventDate}
                     {@const d = formatDateExtense(parsedEventDate)}
                     {@const endDate = parsedEventEndDate ? formatDateExtense(parsedEventEndDate) : null}
-                    <span>{formatWeekdayTime(parsedEventDate, hasEventTime)}</span>
+                    <span>
+                      {formatWeekdayTime(parsedEventDate, hasEventTime)}
+                      {#if isMultiDayEvent && parsedEventEndDate}
+                        - {formatWeekdayTime(parsedEventEndDate, hasEventEndTime)}
+                      {/if}
+                    </span>
                     <span class="flex items-center gap-2">
                       <Icon src={Icons.Calendar} size="18" />
                       <span>
@@ -183,7 +193,12 @@
                 {#if parsedEventDate}
                   {@const d = formatDateExtense(parsedEventDate)}
                   {@const endDate = parsedEventEndDate ? formatDateExtense(parsedEventEndDate) : null}
-                  <span>{formatWeekdayTime(parsedEventDate, hasEventTime)}</span>
+                  <span>
+                    {formatWeekdayTime(parsedEventDate, hasEventTime)}
+                    {#if isMultiDayEvent && parsedEventEndDate}
+                      - {formatWeekdayTime(parsedEventEndDate, hasEventEndTime)}
+                    {/if}
+                  </span>
                   <span class="flex min-w-0 flex-nowrap items-center gap-2">
                     <Icon src={Icons.Calendar} size="18" />
                     <span class="block wrap-break-word">
