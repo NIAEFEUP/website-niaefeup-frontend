@@ -10,6 +10,26 @@
   let hasPerms: boolean = $derived(data.hasPerms);
 </script>
 
+<svelte:head>
+  <title>Projetos | NIFEUP</title>
+  <meta
+    name="description"
+    content="Conhece as aplicações e plataformas desenvolvidas pelos estudantes do NIFEUP, como a uni e o TimeTable Selector, para a comunidade académica da U.Porto."
+  />
+  <meta property="og:title" content="Projetos | NIFEUP" />
+  <meta
+    property="og:description"
+    content="Conhece as aplicações e plataformas desenvolvidas pelos estudantes do NIFEUP, como a uni e o TimeTable Selector, para a comunidade académica da U.Porto."
+  />
+  <meta property="og:image" content="https://nifeup.com/images/og_preview.png" />
+  <meta name="twitter:title" content="Projetos | NIFEUP" />
+  <meta
+    name="twitter:description"
+    content="Conhece as aplicações e plataformas desenvolvidas pelos estudantes do NIFEUP, como a uni e o TimeTable Selector, para a comunidade académica da U.Porto."
+  />
+  <meta name="twitter:image" content="https://nifeup.com/images/og_preview.png" />
+</svelte:head>
+
 <section>
   <div class="flex w-full flex-col items-center">
     <h1 class="my-2 text-center font-source-code text-xl text-white md:my-4 md:text-3xl">

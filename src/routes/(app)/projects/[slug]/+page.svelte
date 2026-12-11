@@ -19,6 +19,14 @@
 
 <svelte:head>
   {#if project}
+    <title>{project.title} | NIFEUP</title>
+    <meta name="description" content={project.slogan} />
+    <meta property="og:title" content="{project.title} | NIFEUP" />
+    <meta property="og:description" content={project.slogan} />
+    <meta property="og:image" content="https://nifeup.com{project.thumbnail}" />
+    <meta name="twitter:title" content="{project.title} | NIFEUP" />
+    <meta name="twitter:description" content={project.slogan} />
+    <meta name="twitter:image" content="https://nifeup.com{project.thumbnail}" />
     <!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD from our project data, `<` escaped -->
     {@html jsonLdScript(projectJsonLd(project))}
   {/if}

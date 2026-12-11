@@ -15,6 +15,26 @@
   let emailSubject = $derived(subject ? `[Website Contacto] ${subject}` : '[Website Contacto]');
 </script>
 
+<svelte:head>
+  <title>Contactos | NIFEUP</title>
+  <meta
+    name="description"
+    content="Fala com o NIFEUP: envia-nos uma mensagem, segue-nos nas redes sociais ou visita-nos na sala B315 da FEUP, no Porto."
+  />
+  <meta property="og:title" content="Contactos | NIFEUP" />
+  <meta
+    property="og:description"
+    content="Fala com o NIFEUP: envia-nos uma mensagem, segue-nos nas redes sociais ou visita-nos na sala B315 da FEUP, no Porto."
+  />
+  <meta property="og:image" content="https://nifeup.com/images/og_preview.png" />
+  <meta name="twitter:title" content="Contactos | NIFEUP" />
+  <meta
+    name="twitter:description"
+    content="Fala com o NIFEUP: envia-nos uma mensagem, segue-nos nas redes sociais ou visita-nos na sala B315 da FEUP, no Porto."
+  />
+  <meta name="twitter:image" content="https://nifeup.com/images/og_preview.png" />
+</svelte:head>
+
 <section class="flex flex-col justify-center px-4 sm:px-6 md:px-10">
   <section class="mb-6 flex flex-col text-center font-raleway text-white">
     <h1 class="text-2xl font-bold sm:text-3xl">&lt; Contacta-nos /&gt;</h1>
