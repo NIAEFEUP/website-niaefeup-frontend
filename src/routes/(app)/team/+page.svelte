@@ -233,6 +233,26 @@
   };
 </script>
 
+<svelte:head>
+  <title>Equipa | NIFEUP</title>
+  <meta
+    name="description"
+    content="Conhece os estudantes de Engenharia Informática da FEUP que fazem parte do NIFEUP, a equipa que desenvolve para estudantes."
+  />
+  <meta property="og:title" content="Equipa | NIFEUP" />
+  <meta
+    property="og:description"
+    content="Conhece os estudantes de Engenharia Informática da FEUP que fazem parte do NIFEUP, a equipa que desenvolve para estudantes."
+  />
+  <meta property="og:image" content="https://nifeup.com/images/og_preview.png" />
+  <meta name="twitter:title" content="Equipa | NIFEUP" />
+  <meta
+    name="twitter:description"
+    content="Conhece os estudantes de Engenharia Informática da FEUP que fazem parte do NIFEUP, a equipa que desenvolve para estudantes."
+  />
+  <meta name="twitter:image" content="https://nifeup.com/images/og_preview.png" />
+</svelte:head>
+
 <div class="flex w-full flex-col items-center">
   <h1 class="my-2 text-center font-source-code text-2xl text-white md:my-4 md:text-3xl">
     &lt;&nbsp;<strong>Equipa</strong>&nbsp;/&gt;

@@ -3,6 +3,10 @@
   import { page } from '$app/state';
 </script>
 
+<svelte:head>
+  <title>Erro | NIFEUP</title>
+</svelte:head>
+
 <ErrorPage
   status={page.status}
   title="Erro"

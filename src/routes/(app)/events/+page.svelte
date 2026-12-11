@@ -12,6 +12,26 @@
   const events: Event[] = $derived(data.events);
 </script>
 
+<svelte:head>
+  <title>Eventos e Workshops | NIFEUP</title>
+  <meta
+    name="description"
+    content="Workshops, palestras, hackathons e outras atividades organizadas pelo NIFEUP para os estudantes de Engenharia Informática da FEUP."
+  />
+  <meta property="og:title" content="Eventos e Workshops | NIFEUP" />
+  <meta
+    property="og:description"
+    content="Workshops, palestras, hackathons e outras atividades organizadas pelo NIFEUP para os estudantes de Engenharia Informática da FEUP."
+  />
+  <meta property="og:image" content="https://nifeup.com/images/og_preview.png" />
+  <meta name="twitter:title" content="Eventos e Workshops | NIFEUP" />
+  <meta
+    name="twitter:description"
+    content="Workshops, palestras, hackathons e outras atividades organizadas pelo NIFEUP para os estudantes de Engenharia Informática da FEUP."
+  />
+  <meta name="twitter:image" content="https://nifeup.com/images/og_preview.png" />
+</svelte:head>
+
 <section>
   <div class="flex w-full flex-col items-center">
     <h1 class="my-2 text-center font-source-code text-xl text-white md:my-4 md:text-3xl">
