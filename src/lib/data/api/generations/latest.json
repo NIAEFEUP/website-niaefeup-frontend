@@ -162,6 +162,129 @@
     ]
   },
   {
+    "section": "Mesa da Assembleia Geral",
+    "accounts": [
+      {
+        "id": "671fe61a24549c002e73e48b",
+        "name": "Simão Barbosa",
+        "email": "simaopsbarbosa@gmail.com",
+        "photo": "/api_images/members/672000ff24549c002e73e493.jpg",
+        "linkedin": "https://www.linkedin.com/in/simaopsbarbosa/",
+        "github": "https://github.com/simaopsbarbosa/",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Presidente da Assembleia Geral",
+            "permissions": [],
+            "isSection": false,
+            "id": 86,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "690e24ca0a7f47004388d0c1",
+        "name": "Francisca Portugal",
+        "photo": "/api_images/members/6912de1f4f37230035b57698.jpg",
+        "linkedin": "https://linkedin.com/in/franciscaportugal",
+        "github": "https://github.com/franpts2",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "1ª Secretária da Assembleia Geral",
+            "permissions": [],
+            "isSection": false,
+            "id": 87,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "690e25bf4f37230035b57687",
+        "name": "Pedro Lunet",
+        "photo": "/api_images/members/690e2609dea85900275da498.jpg",
+        "linkedin": "https://www.linkedin.com/in/pedrolunet/",
+        "github": "https://github.com/PedroLunet",
+        "websites": [
+          {
+            "id": 10,
+            "url": "https://www.pedrolunet.dev/"
+          }
+        ],
+        "isActive": true,
+        "roles": [
+          {
+            "name": "2º Secretário da Assembleia Geral",
+            "permissions": [],
+            "isSection": false,
+            "id": 88,
+            "associatedActivities": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "Conselho Fiscal",
+    "accounts": [
+      {
+        "id": "690e2a614f37230035b5768d",
+        "name": "Filipe Esteves",
+        "photo": "/api_images/members/690e2a614f37230035b5768d.jpg",
+        "github": "https://github.com/FrozenHart",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Presidente do Conselho Fiscal",
+            "permissions": [],
+            "isSection": false,
+            "id": 89,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "671fe12a5e645b0019b788d1",
+        "name": "Gonçalo Pinto",
+        "email": "gpinnto@icloud.com",
+        "photo": "/api_images/members/6751ed32dd04490019f82e3c.jpg",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "1º Secretário do Conselho Fiscal",
+            "permissions": [],
+            "isSection": false,
+            "id": 90,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "671fe205ca3d6300121b2a39",
+        "name": "Isaac Santos",
+        "photo": "/api_images/members/671ff126f5a9a4003579c37b.jpg",
+        "linkedin": "https://www.linkedin.com/in/isaac-santos31/",
+        "github": "https://github.com/Isaac3105",
+        "websites": [
+          {
+            "id": 11,
+            "url": "https://isaac3105.pages.dev/"
+          }
+        ],
+        "isActive": true,
+        "roles": [
+          {
+            "name": "2º Secretário do Conselho Fiscal",
+            "permissions": [],
+            "isSection": false,
+            "id": 91,
+            "associatedActivities": []
+          }
+        ]
+      }
+    ]
+  },
+  {
     "section": "Membros",
     "accounts": [
       {
@@ -399,55 +522,6 @@
         ]
       },
       {
-        "id": "690e2a614f37230035b5768d",
-        "name": "Filipe Esteves",
-        "photo": "/api_images/members/690e2a614f37230035b5768d.jpg",
-        "github": "https://github.com/FrozenHart",
-        "isActive": true,
-        "roles": [
-          {
-            "name": "Membro",
-            "permissions": [],
-            "isSection": false,
-            "id": 30,
-            "associatedActivities": []
-          }
-        ]
-      },
-      {
-        "id": "690e24ca0a7f47004388d0c1",
-        "name": "Francisca Portugal",
-        "photo": "/api_images/members/6912de1f4f37230035b57698.jpg",
-        "linkedin": "https://linkedin.com/in/franciscaportugal",
-        "github": "https://github.com/franpts2",
-        "isActive": true,
-        "roles": [
-          {
-            "name": "Membro",
-            "permissions": [],
-            "isSection": false,
-            "id": 31,
-            "associatedActivities": []
-          }
-        ]
-      },
-      {
-        "id": "671fe12a5e645b0019b788d1",
-        "name": "Gonçalo Pinto",
-        "email": "gpinnto@icloud.com",
-        "photo": "/api_images/members/6751ed32dd04490019f82e3c.jpg",
-        "isActive": true,
-        "roles": [
-          {
-            "name": "Membro",
-            "permissions": [],
-            "isSection": false,
-            "id": 34,
-            "associatedActivities": []
-          }
-        ]
-      },
-      {
         "id": "671fe15515df930043c316ea",
         "name": "Gonçalo Sampaio",
         "photo": "/api_images/members/671ff4705e645b0019b788dc.jpg",
@@ -515,29 +589,6 @@
             "permissions": [],
             "isSection": false,
             "id": 38,
-            "associatedActivities": []
-          }
-        ]
-      },
-      {
-        "id": "671fe205ca3d6300121b2a39",
-        "name": "Isaac Santos",
-        "photo": "/api_images/members/671ff126f5a9a4003579c37b.jpg",
-        "linkedin": "https://www.linkedin.com/in/isaac-santos31/",
-        "github": "https://github.com/Isaac3105",
-        "websites": [
-          {
-            "id": 11,
-            "url": "https://isaac3105.pages.dev/"
-          }
-        ],
-        "isActive": true,
-        "roles": [
-          {
-            "name": "Membro",
-            "permissions": [],
-            "isSection": false,
-            "id": 39,
             "associatedActivities": []
           }
         ]
@@ -815,29 +866,6 @@
         ]
       },
       {
-        "id": "690e25bf4f37230035b57687",
-        "name": "Pedro Lunet",
-        "photo": "/api_images/members/690e2609dea85900275da498.jpg",
-        "linkedin": "https://www.linkedin.com/in/pedrolunet/",
-        "github": "https://github.com/PedroLunet",
-        "websites": [
-          {
-            "id": 10,
-            "url": "https://www.pedrolunet.dev/"
-          }
-        ],
-        "isActive": true,
-        "roles": [
-          {
-            "name": "Membro",
-            "permissions": [],
-            "isSection": false,
-            "id": 70,
-            "associatedActivities": []
-          }
-        ]
-      },
-      {
         "id": "671fe53c4b51f2003c4e165b",
         "name": "Rafael Silva",
         "photo": "/api_images/members/676ee7c8bcc880003d0d7b3c.jpg",
@@ -886,24 +914,6 @@
         ]
       },
       {
-        "id": "671fe61a24549c002e73e48b",
-        "name": "Simão Barbosa",
-        "email": "simaopsbarbosa@gmail.com",
-        "photo": "/api_images/members/672000ff24549c002e73e493.jpg",
-        "linkedin": "https://www.linkedin.com/in/simaopsbarbosa/",
-        "github": "https://github.com/simaopsbarbosa/",
-        "isActive": true,
-        "roles": [
-          {
-            "name": "Membro",
-            "permissions": [],
-            "isSection": false,
-            "id": 78,
-            "associatedActivities": []
-          }
-        ]
-      },
-      {
         "id": "690e2817dea85900275da49a",
         "name": "Simão Marta",
         "photo": "/api_images/members/69237c6b59d1e5002e64cd8e.jpg",
@@ -946,6 +956,711 @@
             "permissions": [],
             "isSection": false,
             "id": 85,
+            "associatedActivities": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "Recrutas",
+    "accounts": [
+      {
+        "id": "rec032",
+        "name": "Afonso Lima",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 123,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec016",
+        "name": "Afonso Magalhães",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 107,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec017",
+        "name": "Afonso Parente",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 108,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec018",
+        "name": "Alexandre Martins",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 109,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec033",
+        "name": "Amanda Moraes",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 124,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec010",
+        "name": "Ana Li",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 101,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec013",
+        "name": "Ana Rafael",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 104,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec040",
+        "name": "António Guedes",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 131,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec035",
+        "name": "Beatriz Dias",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 126,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec044",
+        "name": "Beatriz Dias",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 135,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec027",
+        "name": "Carolina Ferreira",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 118,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec048",
+        "name": "Catarina Azevedo",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 139,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec049",
+        "name": "Daniel Silva",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 140,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec001",
+        "name": "David Ferreira",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 92,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec007",
+        "name": "Filipa Martins",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 98,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec009",
+        "name": "Francisco Botelho",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 100,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec028",
+        "name": "Gabriel Pinto",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 119,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec005",
+        "name": "Gabriel Vieira",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 96,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec042",
+        "name": "Gabriel Vilela",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 133,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec015",
+        "name": "Gabriela Silva",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 106,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec022",
+        "name": "Gonçalo Queirós",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 113,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec034",
+        "name": "Inês Dias",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 125,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec047",
+        "name": "Jessica Silva",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 138,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec024",
+        "name": "Joana Carvalhal",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 115,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec014",
+        "name": "João Clemente",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 105,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec030",
+        "name": "João Santos",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 121,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec037",
+        "name": "Jorge Cunha",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 128,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec011",
+        "name": "Kateryna Serhiyenko",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 102,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec041",
+        "name": "Laura Rodrigues",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 132,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec045",
+        "name": "Leonor Dias",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 136,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec012",
+        "name": "Lourenço Rebocho",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 103,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec023",
+        "name": "Margarida Ribeiro",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 114,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec050",
+        "name": "Mariana Morim",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 141,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec038",
+        "name": "Mariana Sousa",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 129,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec019",
+        "name": "Martim Melo",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 110,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec031",
+        "name": "Martim Preto",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 122,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec008",
+        "name": "Matilde Ferreira",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 99,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec020",
+        "name": "Miguel Castro",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 111,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec004",
+        "name": "Miguel Duarte",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 95,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec003",
+        "name": "Miguel Fernandes",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 94,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec036",
+        "name": "Nádia Silva",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 127,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec025",
+        "name": "Narciso Barroso",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 116,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec002",
+        "name": "Nathan Christo",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 93,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec046",
+        "name": "Nuno Coimbra",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 137,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec021",
+        "name": "Pedro Dias",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 112,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec029",
+        "name": "Rita Aguiar",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 120,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec043",
+        "name": "Rita Alves",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 134,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec006",
+        "name": "Sofia Johansson",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 97,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec026",
+        "name": "Tiago Sampaio",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 117,
+            "associatedActivities": []
+          }
+        ]
+      },
+      {
+        "id": "rec039",
+        "name": "Tiago Santos",
+        "isActive": true,
+        "roles": [
+          {
+            "name": "Recruta",
+            "permissions": [],
+            "isSection": false,
+            "id": 130,
             "associatedActivities": []
           }
         ]
