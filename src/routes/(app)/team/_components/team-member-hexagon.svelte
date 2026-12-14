@@ -32,14 +32,18 @@
         {teamMember.name}
       </p>
       <div
-        data-testid="role"
-        class="mx-auto text-center text-[max(0.6875rem,6.5cqw)] leading-tight text-gray-100 opacity-0 transition-all duration-500 ease-out group-focus-within:opacity-100 group-hover:opacity-100"
+        class="grid grid-rows-[0fr] transition-all duration-500 ease-out group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr]"
       >
-        {#if teamMember.roles && teamMember.roles.length > 0}
-          {#each teamMember.roles as role (role.id)}
-            <p>{role.name}</p>
-          {/each}
-        {/if}
+        <div
+          data-testid="role"
+          class="min-h-0 overflow-hidden text-center text-[max(0.6875rem,6.5cqw)] leading-tight text-gray-100 opacity-0 transition-opacity duration-500 ease-out group-focus-within:opacity-100 group-hover:opacity-100"
+        >
+          {#if teamMember.roles && teamMember.roles.length > 0}
+            {#each teamMember.roles as role (role.id)}
+              <p class="mx-auto w-[85%] break-words">{role.name}</p>
+            {/each}
+          {/if}
+        </div>
       </div>
       <div
         class="grid grid-rows-[0fr] transition-all duration-500 ease-out group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr]"

@@ -4,6 +4,7 @@
   import EditButton from '#lib/components/buttons/edit-button.svelte';
   import Icon from '#lib/components/icons/icon.svelte';
   import Icons from '#lib/components/icons/icons.ts';
+  import { jsonLdScript, projectJsonLd } from '@/lib/seo/json-ld';
 
   let { data }: { data: PageData } = $props();
 
@@ -15,6 +16,13 @@
 </script>
 
 <svelte:window bind:innerWidth={windowWidth} />
+
+<svelte:head>
+  {#if project}
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD from our project data, `<` escaped -->
+    {@html jsonLdScript(projectJsonLd(project))}
+  {/if}
+</svelte:head>
 
 {#if project}
   <section class="mx-5 min-h-screen pt-12 md:pt-32">

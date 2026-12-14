@@ -8,6 +8,9 @@ layer(base);
   --color-ni-bg: #2f1313;
 }
 
+/* Devices with a real hover (mouse/trackpad); tablets and phones get the touch layout */
+@custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
