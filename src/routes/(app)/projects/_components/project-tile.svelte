@@ -6,9 +6,10 @@
   interface Props {
     project: Project;
     isOdd: boolean;
+    hideOnDesktop?: boolean;
   }
 
-  let { project, isOdd }: Props = $props();
+  let { project, isOdd, hideOnDesktop = false }: Props = $props();
 </script>
 
 <a
@@ -20,11 +21,11 @@
     {isOdd
     ? 'self-start rounded-r-2xl border-r border-white/10 pl-4 pr-4'
     : 'self-end rounded-l-2xl border-l border-white/10 pr-4 pl-4'}
-    /* Desktop: card with generous padding & hover safe area */
-    md:w-full md:h-auto md:self-auto md:flex-col md:p-4 lg:p-5
-    md:rounded-2xl md:border md:border-transparent
-    md:bg-transparent md:hover:bg-[#521015] md:hover:border-white/15
-    md:hover:shadow-[0_16px_32px_rgba(0,0,0,0.4)] md:hover:-translate-y-1.5"
+    /* Desktop: override mobile ribbon styles */
+    md:w-full md:h-auto md:self-auto md:flex-col md:p-0 md:rounded-none
+    md:border-0 md:bg-transparent md:shadow-none md:hover:bg-transparent
+
+  {hideOnDesktop ? 'md:hidden' : 'md:flex'}"
 >
   <!-- Mobile layout (< md) -->
   <div
@@ -44,7 +45,10 @@
     </div>
 
     <div class="flex min-w-0 flex-1 flex-col justify-center">
-      <h2 class="font-raleway text-lg font-bold leading-snug text-white truncate sm:text-xl">
+      <h2
+        translate="no"
+        class="notranslate font-raleway text-lg font-bold leading-snug text-white truncate sm:text-xl"
+      >
         {project.title}
       </h2>
       {#if project.slogan}
@@ -62,10 +66,9 @@
   <!-- Desktop layout (>= md) -->
   <div class="hidden w-full md:flex md:flex-col md:items-center">
     <div
-      class="relative aspect-16/10 w-full overflow-hidden rounded-xl border border-white/10 bg-[#250d0f] shadow-md"
-    >
+      class="relative aspect-16/10 w-full overflow-hidden rounded-xl border border-white/10 bg-[#250d0f] shadow-md transition-transform duration-300 group-hover:-translate-y-1"    >
       <img
-        src={project.thumbnail}
+        src={project.thumbnail || project.image}
         alt="Thumbnail de {project.title}"
         class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
         loading="lazy"
@@ -74,15 +77,11 @@
 
     <div class="mt-4 flex flex-col items-center text-center">
       <h2
-        class="font-raleway text-xl font-bold text-white transition-colors duration-200 group-hover:text-taupe-100 lg:text-2xl"
+        translate="no"
+        class="notranslate font-raleway text-xl font-bold text-white transition-colors duration-200 group-hover:text-taupe-100 lg:text-2xl"
       >
         {project.title}
       </h2>
-      {#if project.slogan}
-        <p class="font-source-code mt-1 text-xs font-medium text-rose-300/90 lg:text-sm">
-          {project.slogan}
-        </p>
-      {/if}
     </div>
   </div>
 </a>

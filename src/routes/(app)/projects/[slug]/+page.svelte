@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { PageData } from './$types';
   import type { Project } from '@/types/project';
-  import EditButton from '$lib/components/buttons/edit-button.svelte';
-  import Icon from '$lib/components/icons/icon.svelte';
-  import Icons from '$lib/components/icons/icons';
+  import EditButton from '#lib/components/buttons/edit-button.svelte';
+  import Icon from '#lib/components/icons/icon.svelte';
+  import Icons from '#lib/components/icons/icons.ts';
 
   let { data }: { data: PageData } = $props();
 
@@ -30,7 +30,9 @@
         class="h-60 w-60 mx-auto object-cover md:mx-0 rounded-2xl border-[3vw] border-solid border-white/20 order-2 md:order-1 md:w-1/5 md:max-w-md md:border-[2vw]"
       />
       <div class="my-auto flex flex-col items-center order-2 md:items-start md:order-1">
-        <h1 class="mb-4 text-3xl font-semibold text-white md:text-6xl">{project.title}</h1>
+        <h1 translate="no" class="notranslate mb-4 text-3xl font-semibold text-white md:text-6xl">
+          {project.title}
+        </h1>
         <div class="flex w-full justify-around md:justify-start">
           <Icon
             src={Icons.Github}
@@ -66,8 +68,8 @@
 
     <div class="mt-15 flex flex-col items-center justify-center gap-4 md:mt-20 md:flex-row">
       <img
-        class="w-max-xl w-5/6 md:w-1/3"
-        src={project.thumbnail}
+        class="w-5/6 max-w-xl md:w-1/3"
+        src={project.thumbnail || project.image}
         alt="{project.title}'s thumbnail"
       />
       <p
@@ -95,7 +97,7 @@
               >
                 <img src={technology.image} alt="Logótipo de {technology.name}" class="max-h-12" />
                 {#if windowWidth > screenSizeThreshold}
-                  <p class="text-xl text-white">{technology.name}</p>
+                  <p translate="no" class="notranslate text-xl text-white">{technology.name}</p>
                 {/if}
               </a>
             {/each}
