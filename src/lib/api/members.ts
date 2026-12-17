@@ -1,4 +1,4 @@
-import latestData from '$lib/data/api/generations/latest.json';
+import latestData from '#lib/data/api/generations/latest.json';
 import type { TeamMember } from '@/types/team-member';
 
 const API_URL = 'https://people.nifeup.com';
