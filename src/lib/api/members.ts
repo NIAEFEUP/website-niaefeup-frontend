@@ -1,19 +1,17 @@
-import latestData from '#lib/data/api/generations/latest.json';
 import type { TeamMember } from '@/types/team-member';
 
 const API_URL = 'https://people.nifeup.com';
 const REQUEST_TIMEOUT_MS = 5000;
 
-// Each API group and the section of latest.json used when the API fails.
-const FALLBACK_SECTIONS = {
-  board: 'Direção',
-  'general-assembly': 'Mesa da Assembleia Geral',
-  'fiscal-council': 'Conselho Fiscal',
-  'active-members': 'Membros',
-  recruits: 'Recrutas'
-} as const;
+const MEMBER_GROUPS = [
+  'board',
+  'general-assembly',
+  'fiscal-council',
+  'active-members',
+  'recruits'
+] as const;
 
-export type MemberGroup = keyof typeof FALLBACK_SECTIONS;
+export type MemberGroup = (typeof MEMBER_GROUPS)[number];
 
 type ApiMember = {
   firstName: string;
@@ -53,36 +51,21 @@ export async function fetchMembers(
   }));
 }
 
-function getFallbackMembers(group: MemberGroup): TeamMember[] {
-  const sections: { section: string; accounts: TeamMember[] }[] = latestData;
-  return sections.find(({ section }) => section === FALLBACK_SECTIONS[group])?.accounts ?? [];
-}
-
-/** Returns one group, falling back to latest.json if the API fails or is empty. Never throws. */
-export async function getMembers(
-  group: MemberGroup,
-  fetch: typeof globalThis.fetch = globalThis.fetch
-): Promise<TeamMember[]> {
-  try {
-    const members = await fetchMembers(group, fetch);
-    if (members.length > 0) return members;
-    console.warn(`[People] No members returned for ${group}, using local members`);
-  } catch (error) {
-    console.warn(`[People] Failed to fetch ${group}, using local members:`, error);
-  }
-  return getFallbackMembers(group);
-}
-
 /**
- * Returns every group, each with its own fallback.
- * Board members are also in `active-members` when it comes from the API.
+ * Fetches every group. A group that fails is logged and returned empty, so it doesn't break the rest.
+ * Board members are also in `active-members`.
  */
-export async function getAllMembers(
+export async function fetchAllMembers(
   fetch: typeof globalThis.fetch = globalThis.fetch
 ): Promise<Record<MemberGroup, TeamMember[]>> {
-  const groups = Object.keys(FALLBACK_SECTIONS) as MemberGroup[];
   const entries = await Promise.all(
-    groups.map(async (group) => [group, await getMembers(group, fetch)] as const)
+    MEMBER_GROUPS.map(async (group) => {
+      const members = await fetchMembers(group, fetch).catch((error) => {
+        console.warn(`[People] Failed to fetch ${group}:`, error);
+        return [];
+      });
+      return [group, members] as const;
+    })
   );
   return Object.fromEntries(entries) as Record<MemberGroup, TeamMember[]>;
 }
