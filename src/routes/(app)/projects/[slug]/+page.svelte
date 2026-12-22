@@ -1,10 +1,12 @@
 <script lang="ts">
+  import { Download } from 'lucide-svelte';
   import type { PageData } from './$types';
   import type { Project } from '@/types/project';
   import EditButton from '#lib/components/buttons/edit-button.svelte';
   import Icon from '#lib/components/icons/icon.svelte';
   import Icons from '#lib/components/icons/icons.ts';
   import { jsonLdScript, projectJsonLd } from '@/lib/seo/json-ld';
+  import { UNI_SMART_LINK_PATH } from '@/lib/utils/uni-download';
 
   let { data }: { data: PageData } = $props();
 
@@ -55,7 +57,17 @@
       <strong class="text-white md:text-2xl">{project.slogan}</strong>
     </div>
 
-    {#if project.links && project.links.length > 0}
+    {#if project.slug === 'uni'}
+      <div class="mt-16 flex justify-center">
+        <a
+          href={UNI_SMART_LINK_PATH}
+          class="group inline-flex items-center gap-3 rounded-lg border border-white/15 bg-[#521015] px-7 py-4 font-raleway text-lg font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#62141a] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-0 active:scale-[0.98]"
+        >
+          <span>Download uni</span>
+          <Download class="h-5 w-5 transition-transform duration-200 group-hover:translate-y-0.5" />
+        </a>
+      </div>
+    {:else if project.links && project.links.length > 0}
       <ul class="mt-16 flex flex-wrap justify-center gap-10">
         {#each project.links as link (link.url)}
           <li>
